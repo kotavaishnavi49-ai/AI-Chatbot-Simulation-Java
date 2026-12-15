@@ -102,4 +102,84 @@ document.getElementById("userInput").addEventListener("keydown", function(e) {
 </script>
 
 </body>
+
+<script>
+function sendMessage() {
+
+    let input = document.getElementById("userInput");
+    let chat = document.getElementById("chatBox");
+
+    let message = input.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    // Display user's message
+    let userMessage = document.createElement("div");
+    userMessage.className = "user-message";
+    userMessage.textContent = message;
+    chat.appendChild(userMessage);
+
+    let msg = message.toLowerCase();
+    let reply = "";
+
+    // Chatbot responses
+    if (msg.includes("hello") || msg.includes("hi")) {
+        reply = "Hello! Nice to meet you!";
+    }
+    else if (msg.includes("your name")) {
+        reply = "My name is JavaBot!";
+    }
+    else if (msg.includes("how are you")) {
+        reply = "I'm doing great! How are you?";
+    }
+    else if (msg.includes("happy")) {
+        reply = "That's wonderful! Keep smiling!";
+    }
+    else if (msg.includes("sad")) {
+        reply = "Don't worry. Everything will be okay!";
+    }
+    else if (msg.includes("joke")) {
+        reply = "Why do programmers prefer dark mode? Because light attracts bugs!";
+    }
+    else if (msg.includes("thank")) {
+        reply = "You're welcome! Happy to help!";
+    }
+    else if (msg.includes("sorry")) {
+        reply = "No problem! It's alright.";
+    }
+    else if (msg.includes("good night")) {
+        reply = "Good night! Sweet dreams!";
+    }
+    else if (msg.includes("bye") || msg.includes("goodbye")) {
+        reply = "Goodbye! Have a great day!";
+    }
+    else {
+        reply = "Sorry, I don't understand. Try asking something else.";
+    }
+
+    // Display chatbot reply
+    setTimeout(function() {
+        let botMessage = document.createElement("div");
+        botMessage.className = "bot-message";
+        botMessage.textContent = reply;
+
+        chat.appendChild(botMessage);
+        chat.scrollTop = chat.scrollHeight;
+    }, 400);
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+
+// Send message using Enter key
+document.getElementById("userInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
 </html>
+
