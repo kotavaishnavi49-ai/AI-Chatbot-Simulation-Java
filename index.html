@@ -1,0 +1,338 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaBot - AI Chatbot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            height: 620px;
+            max-height: 90vh;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            background: #5146a8;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .header p {
+            margin: 7px 0 0;
+            font-size: 14px;
+        }
+
+        .status {
+            font-size: 12px;
+            margin-top: 8px;
+            color: #c9ffd5;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+            background: #f5f5ff;
+        }
+
+        .message {
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 14px;
+            max-width: 85%;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .bot-message {
+            background: #e4e5ff;
+            color: #222;
+            margin-right: auto;
+            border-bottom-left-radius: 3px;
+        }
+
+        .user-message {
+            background: #5146a8;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 3px;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 13px;
+            gap: 8px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+
+        .input-area input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-area input:focus {
+            border-color: #5146a8;
+        }
+
+        .input-area button {
+            background: #5146a8;
+            color: white;
+            border: none;
+            padding: 12px 19px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .input-area button:hover {
+            background: #383078;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 9px;
+            font-size: 11px;
+            color: #777;
+            background: white;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                height: 85vh;
+                max-height: 700px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🤖 JavaBot</h1>
+        <p>Your Friendly Virtual Assistant</p>
+        <div class="status">● Online - Ready to Chat</div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="message bot-message">
+            Hello! Welcome to JavaBot! ❤️
+            <br><br>
+            I am your virtual assistant.
+            How can I help you today?
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Type your message..."
+            autocomplete="off"
+        >
+
+        <button id="sendButton" type="button">
+            Send
+        </button>
+
+    </div>
+
+    <div class="footer">
+        JavaBot | AI Chatbot Simulation Using Java
+    </div>
+
+</div>
+
+<script>
+
+    let userName = "";
+
+    function getReply(message) {
+
+        let msg = message.toLowerCase().trim();
+
+        if (msg.includes("hello") || msg.includes("hi")) {
+            return "Hello! Nice to meet you! 😊";
+        }
+
+        else if (msg.includes("your name")) {
+            return "My name is JavaBot! I am your friendly virtual assistant.";
+        }
+
+        else if (msg.includes("my name is")) {
+            userName = message.substring(
+                msg.indexOf("my name is") + 10
+            ).trim();
+
+            return userName
+                ? "Nice to meet you, " + userName + "!";
+                : "Nice to meet you!";
+        }
+
+        else if (msg.includes("what is my name")) {
+            return userName
+                ? "Your name is " + userName + "!"
+                : "You haven't told me your name yet.";
+        }
+
+        else if (msg.includes("how are you")) {
+            return "I'm doing great! Thank you for asking. How are you?";
+        }
+
+        else if (msg.includes("happy")) {
+            return "That's wonderful! Keep smiling! 😄";
+        }
+
+        else if (msg.includes("sad")) {
+            return "Don't worry! Everything will be okay. Stay strong! ❤️";
+        }
+
+        else if (msg.includes("bored")) {
+            return "Let's have some fun! Would you like to hear a joke?";
+        }
+
+        else if (msg.includes("joke")) {
+            return "Why do programmers prefer dark mode? Because light attracts bugs! 😂";
+        }
+
+        else if (msg.includes("thank")) {
+            return "You're welcome! Happy to help!";
+        }
+
+        else if (msg.includes("sorry")) {
+            return "No problem! It's alright.";
+        }
+
+        else if (msg.includes("good morning")) {
+            return "Good morning! Have a wonderful day!";
+        }
+
+        else if (msg.includes("good afternoon")) {
+            return "Good afternoon! Hope you're having a great day!";
+        }
+
+        else if (msg.includes("good evening")) {
+            return "Good evening! How was your day?";
+        }
+
+        else if (msg.includes("good night")) {
+            return "Good night! Sweet dreams! 🌙";
+        }
+
+        else if (msg.includes("help")) {
+            return "Of course! You can ask me about my name, jokes, greetings and feelings.";
+        }
+
+        else if (
+            msg.includes("bye") ||
+            msg.includes("goodbye") ||
+            msg === "exit" ||
+            msg === "quit"
+        ) {
+            return "Goodbye! It was lovely chatting with you. Have a great day!";
+        }
+
+        else {
+            return "Sorry, I don't understand that yet. Try saying hello, asking for a joke, or asking how I am!";
+        }
+    }
+
+    function addMessage(text, className) {
+
+        let chatBox = document.getElementById("chatBox");
+
+        let message = document.createElement("div");
+
+        message.className = "message " + className;
+
+        message.textContent = text;
+
+        chatBox.appendChild(message);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendMessage() {
+
+        let input = document.getElementById("userInput");
+
+        let message = input.value.trim();
+
+        if (message === "") {
+            return;
+        }
+
+        addMessage(message, "user-message");
+
+        input.value = "";
+
+        let reply = getReply(message);
+
+        setTimeout(function() {
+
+            addMessage(reply, "bot-message");
+
+        }, 400);
+
+    }
+
+    document.getElementById("sendButton")
+        .addEventListener("click", sendMessage);
+
+    document.getElementById("userInput")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+
+        });
+
+</script>
+
+</body>
+</html>
+
